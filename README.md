@@ -20,9 +20,9 @@ https://dl-acm-org.ezproxy.lib.uwm.edu/doi/10.1145/3627535.3638483
 
 DoveTail Sort including four subjects:
 
-1.	The base implementation (required)
-2.	Primary unit tests (required) pr random tests or a combination
-3.	Efficiency tests (required for algorithm projects). Create new tests that will include the duplicate keys in order to efficiently sort throughout the array.
+1.	The base implementation (required): Implement the Dove Tail sort and the Dove Tail Merge. Andrew Lin
+2.	Primary unit tests (required) pr random tests or a combination: Test for the implementation of the the sort and merge in the primary unit tests. Random tests will be Sylvester Schulteis 
+3.	Efficiency tests (required for algorithm projects): Create new tests that will include the duplicate keys in order to efficiently sort throughout the array. Carson Trimborn
 4.	Multi-threaded tests (required for concurrency projects with at least four participants)
 
 
