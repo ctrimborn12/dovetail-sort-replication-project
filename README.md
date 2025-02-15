@@ -2,20 +2,29 @@
 
 ## Name
 
-Please put your current or desired project name here.
+Dove Tail Sort
 
 ## People
 
-Please list all the team members with name, github username and email,e.g. 
-John Boyland, @boyland, boyland@uwm.edu
+- Andrew Lin - @pineapplefish - lin62@uwm.edu
+- Carson Trimborn - @ctrimborn12 - trimbor5@uwm.edu
+- Eric Rizk - @Rizke-UWM - ericrizk@uwm.edu
+- Sylvester Schulteis - @SylvesterSchul - schul487@uwm.edu
+
 
 ## Paper
 
-Give the URL to the ACM digital library for the paper you will be replicating.
+https://dl-acm-org.ezproxy.lib.uwm.edu/doi/10.1145/3627535.3638483
 
 ### Scope
 
-Describe what you will be implementing.
+DoveTail Sort including four subjects:
+
+1.	The base implementation (required)
+2.	Primary unit tests (required) pr random tests or a combination
+3.	Efficiency tests (required for algorithm projects). Create new tests that will include the duplicate keys in order to efficiently sort throughout the array.
+4.	Multi-threaded tests (required for concurrency projects with at least four participants)
+
 
 ### Artifacts found
 
