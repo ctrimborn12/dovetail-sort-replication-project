@@ -1,0 +1,14 @@
+Paper code (C++):
+	https://github.com/ucrparlay/DovetailSort
+	Sorting code: https://github.com/ucrparlay/DovetailSort/blob/master/include/parlay/integer_sort.h
+	Testing code: https://github.com/ucrparlay/DovetailSort/blob/master/include/parlay/integer_sort.cpp
+	
+MSD radix sort:
+	https://www.geeksforgeeks.org/msd-most-significant-digit-radix-sort/
+	https://github.com/dannyighsu/Sorting/blob/master/algorithms/MSDRadixSort.java
+	https://algs4.cs.princeton.edu/51radix/MSD.java.html
+	
+Parallel radix sort:
+	https://github.com/PiotrSypek/pradsort (LSD)(C++)
+	http://emanuele.xyz/parallel_lsd_radix_sort.html (LSD)(CUDA)
+		Code: https://github.com/emanuele-xyz/LSDRadixSort
