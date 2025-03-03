@@ -52,8 +52,13 @@ Provide a section for each test suite that is planned and a paragraph describing
 
 ## Status
 
-Add section using the current date as the heading and describe the status in a few sentences or a few paragraphs.
+### Milestone #3 (2025/3/2)
 
+- Survey of existing code
+    - Found existing implementations of radix sort 
+        - Parallel implementations appear limited to LSD radix sort and languages other than Java 
+    - Paper code available but will need to be adapted from C++ 
+- Implementation started for ParallelWork
 
 
 
