@@ -36,6 +36,8 @@ https://github.com/ucrparlay/DovetailSort
 
 What classes will you implement to demonstrate the technique of the paper?
 
+- Sylvester: I worked on the implementation of ParallelWork. This class will contain a nested class forEach that will create and start the threads that are required within the recursion and DTMerge sections of the psuedocode.
+
 ### Helper classes
 
 Are there any helpers you need to implement?
