@@ -49,6 +49,10 @@ Provide a section for each test suite that is planned and a paragraph describing
 
 #### Functionality testing
 
+#### Efficiency testing
+
+#### Multi-threaded testing
+
 
 ## Status
 
@@ -60,6 +64,6 @@ Provide a section for each test suite that is planned and a paragraph describing
     - Paper code available but will need to be adapted from C++ 
 - Implementation started for ParallelWork
 
-
+### Milestone #4 (2025/3/30)
 
 
