@@ -1,5 +1,6 @@
 package edu.uwm.cs351.dovetailsort;
 
+import java.util.Arrays;
 import edu.uwm.cs351.dovetailsort.ParallelWork.*;
 
 /**
@@ -7,6 +8,9 @@ import edu.uwm.cs351.dovetailsort.ParallelWork.*;
  * https://doi.org/10.1145/3627535.3638483
  */
 public class DTSort {
+	
+	private static final int INTEGER_SORT_BASE_CASE_SIZE = 1 << 14;	//TODO: experiment with this, feels unnecessarily massive
+	
 	/**
 	 * Sort an integer array using a variant of MSD radix sort
 	 * @param A integer array to be sorted
@@ -18,12 +22,31 @@ public class DTSort {
 	
 	// DTSort algorithm (Algorithm 2 in paper)
 	private static int[] sort(int[] A, int d) {
+		//Base cases
+		if (d == 0) return A;
+		if (A.length < INTEGER_SORT_BASE_CASE_SIZE) {
+			Arrays.sort(A);
+			return A;
+		}
+		
+		//Sampling (pseudocode line 3, integer_sort.h line 194)
+		//TODO
+		
+		//Distributing (pseudocode line 15, integer_sort.h line 313)
+		//TODO
+		
+		//Recursing (pseudocode line 16, integer_sort.h line 337)
+		//TODO
+		
+		//Dovetail merging (pseudocode line 17, integer_sort.h line 376?)
+		//TODO
+		
 		return null;
 	}
 	
 	// DTMerge algorithm (Algorithm 3 in paper)
 	private void merge(int[] A, Bucket... B) {
-		
+		//TODO
 	}
 	
 	/**
