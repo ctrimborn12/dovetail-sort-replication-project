@@ -1,3 +1,5 @@
+package edu.uwm.cs351.dovetailsort;
+
 import java.util.List;
 
 public class ParallelWork {
