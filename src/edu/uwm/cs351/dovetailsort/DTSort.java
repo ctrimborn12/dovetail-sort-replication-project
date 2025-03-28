@@ -45,7 +45,7 @@ public class DTSort {
 	}
 	
 	// DTMerge algorithm (Algorithm 3 in paper)
-	private void merge(int[] A, Bucket... B) {
+	private static void merge(int[] A, Bucket... B) {
 		//TODO
 	}
 	
@@ -53,6 +53,24 @@ public class DTSort {
 	 * Used for internal testing
 	 */
 	public static class Spy {
+		/**
+		 * Sort an integer array using a variant of MSD radix sort
+		 * @param A integer array to be sorted
+		 * @param d number of digits remaining to be sorted
+		 * @return the sorted array
+		 */
+		public static int[] sort(int[] A, int d) {
+			return DTSort.sort(A, d);
+		}
+		
+		/**
+		 * Merge sorted sequences
+		 * @param A integer array being sorted
+		 * @param B consecutive buckets to be merged
+		 */
+		public static void merge(int[] A, Bucket... B) {
+			DTSort.merge(A, B);
+		}
 		
 	}
 }
