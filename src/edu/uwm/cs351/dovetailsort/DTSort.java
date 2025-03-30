@@ -36,7 +36,28 @@ public class DTSort {
 		for (int i = 0; i < num_samples; i++) {
 			samples[i] = A[(int)Long.remainderUnsigned(hash64((long)i), (long)num_samples)];
 		}
-		//TODO: pseudo lines 4+/integer_sort.h lines 202+
+		
+		Arrays.sort(samples);
+		
+		int bits_mask = 0;
+		for (int i = 0; i < d; i++) {
+			bits_mask |= 1 << i;
+		}
+		
+		int max_sample = samples[samples.length-1] & bits_mask;
+		
+		int top_bits;
+		if (max_sample == Integer.MAX_VALUE) { // to avoid overflow apparently
+			top_bits = Integer.SIZE * 8;
+		} else {
+			top_bits = log2_up(max_sample + 1);
+		}
+		int overflow = 0;
+		for (int i = 0; i < top_bits; i++) { 
+			overflow |= 1 << i;
+		}
+		
+		//TODO: integer_sort.h lines 223+
 		
 		//Distributing (pseudocode line 15, integer_sort.h line 313)
 		//TODO
@@ -57,7 +78,7 @@ public class DTSort {
 	
 	// Integer hashing method provided by ParlayLib
 	// Used in sampling for DTSort
-	// Probably wont produce the same value as c++ version though due to lack
+	// Does not produce the same value as the C++ version though due to lack
 	//  of unsigned ints in Java
 	private static long hash64(long u) {
 		long v = u * 3935559000370003845l + 2691343689449507681l;
@@ -69,6 +90,18 @@ public class DTSort {
 		v ^= v >> 41;
 		v ^= v << 5;
 		return v;
+	}
+	
+	// Log base 2 method provided by Parlaylib
+	// Returns log base 2 rounded up
+	private static int log2_up(int i) {
+		int a = 0;
+		int b = i - 1;
+		while (b > 0) {
+			b = b >> 1;
+			a++;
+		}
+		return a;
 	}
 	
 	/**
