@@ -45,7 +45,7 @@ These can be from other open source projects, as long as you credit them
 
 ### Test Suites
 
-Provide a section for each test suite that is planned and a paragraph describing what it will do.
+<!--- Provide a section for each test suite that is planned and a paragraph describing what it will do. -->
 
 #### Functionality testing
 
@@ -65,5 +65,10 @@ Provide a section for each test suite that is planned and a paragraph describing
 - Implementation started for ParallelWork
 
 ### Milestone #4 (2025/3/30)
+
+- Started implementation on DTSort
+	- Passes base case tests
+	- Started implementation on "Sampling" section (Pseudocode lines 3-14)
+- Testing class stubs
 
 
