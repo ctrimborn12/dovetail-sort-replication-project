@@ -13,6 +13,7 @@ import edu.uwm.cs351.dovetailsort.ParallelWork.*;
 public class DTSort {
 	
 	private static final int INTEGER_SORT_BASE_CASE_SIZE = 1 << 14;	//TODO: experiment with this, feels unnecessarily massive
+	private static final int DIGIT_SIZE = 1; // TODO: work out how many bits to do at a time
 	
 	/**
 	 * Sort an integer array using a variant of MSD radix sort
@@ -80,10 +81,16 @@ public class DTSort {
 		// Heavy buckets (pseudocode lines 5-6)
 		HashMap<Integer, Integer> heavyKeys = new HashMap<Integer, Integer>(); // h in pseudocode
 		for (Integer i : multSubSamples) {
-			heavyKeys.put(i >> (Integer.SIZE - d), i); // TODO: work out how many bits to do at a time
+			heavyKeys.put(i >> (Integer.SIZE - (d * DIGIT_SIZE)), i); 
 		}
 		
-		//TODO: pseudocode lines 5+
+		// Light buckets (pseudocode lines 7-8)
+		HashMap<Integer, Integer> lightKeys = new HashMap<Integer, Integer>(); // l in pseudocode
+		for (int i = 0; i < ((2 ^ DIGIT_SIZE) - 1); i++) { // 0 to 2^y-1
+			lightKeys.put(i >> (Integer.SIZE - (d * DIGIT_SIZE)), -1);
+		}
+		
+		//TODO: pseudocode lines 9+
 		
 		
 		//Distributing (pseudocode line 15, integer_sort.h line 313)
