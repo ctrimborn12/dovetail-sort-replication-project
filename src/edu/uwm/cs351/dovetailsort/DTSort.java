@@ -1,6 +1,9 @@
 package edu.uwm.cs351.dovetailsort;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+
 import edu.uwm.cs351.dovetailsort.ParallelWork.*;
 
 /**
@@ -22,6 +25,9 @@ public class DTSort {
 	
 	// DTSort algorithm (Algorithm 2 in paper)
 	private static int[] sort(int[] A, int d) {
+		//TODO: work out how many bits to do at a time
+		//TODO: efficiency
+		
 		//Base cases
 		if (d == 0) return A;
 		if (A.length < INTEGER_SORT_BASE_CASE_SIZE) {
@@ -37,27 +43,42 @@ public class DTSort {
 			samples[i] = A[(int)Long.remainderUnsigned(hash64((long)i), (long)num_samples)];
 		}
 		
+//		int bits_mask = 0;
+//		for (int i = 0; i < d; i++) {
+//			bits_mask |= 1 << i;
+//		}
+//		
+//		int max_sample = samples[samples.length-1] & bits_mask;
+//		
+//		int top_bits;
+//		if (max_sample == Integer.MAX_VALUE) { // to avoid overflow apparently
+//			top_bits = Integer.SIZE * 8;
+//		} else {
+//			top_bits = log2_up(max_sample + 1);
+//		}
+//		int overflow = 0;
+//		for (int i = 0; i < top_bits; i++) { 
+//			overflow |= 1 << i;
+//		}
+		
+		// Pseudocode line 4
+		// probably really inefficient, come back to this later
 		Arrays.sort(samples);
-		
-		int bits_mask = 0;
-		for (int i = 0; i < d; i++) {
-			bits_mask |= 1 << i;
+		int[] subsamples = new int[samples.length / (int)Math.log(samples.length)];
+		for (int i = 0; i < subsamples.length; i++) {
+			subsamples[i] = samples[i * (int)Math.log(samples.length)];
+		}
+		HashMap<Integer, Integer> count = new HashMap<Integer, Integer>();
+		for (int i = 0; i < subsamples.length; i++) {
+			if (count.containsKey(i)) count.put(i, count.get(i) + 1);
+		}
+		ArrayList<Integer> multSubSamples = new ArrayList<Integer>(); // S' in pseudocode
+		for (Integer i: count.keySet()) {
+			if (count.get(i) > 1) multSubSamples.add(i);
 		}
 		
-		int max_sample = samples[samples.length-1] & bits_mask;
+		//TODO: pseudocode lines 5+
 		
-		int top_bits;
-		if (max_sample == Integer.MAX_VALUE) { // to avoid overflow apparently
-			top_bits = Integer.SIZE * 8;
-		} else {
-			top_bits = log2_up(max_sample + 1);
-		}
-		int overflow = 0;
-		for (int i = 0; i < top_bits; i++) { 
-			overflow |= 1 << i;
-		}
-		
-		//TODO: integer_sort.h lines 223+
 		
 		//Distributing (pseudocode line 15, integer_sort.h line 313)
 		//TODO
