@@ -30,7 +30,13 @@ public class DTSort {
 		}
 		
 		//Sampling (pseudocode line 3, integer_sort.h line 194)
-		//TODO
+		int heavy_threshold = (int)Math.log(A.length);
+		int num_samples = (int)(heavy_threshold * Math.cbrt(A.length));
+		int[] samples = new int[num_samples];
+		for (int i = 0; i < num_samples; i++) {
+			samples[i] = A[(int)Long.remainderUnsigned(hash64((long)i), (long)num_samples)];
+		}
+		//TODO: pseudo lines 4+/integer_sort.h lines 202+
 		
 		//Distributing (pseudocode line 15, integer_sort.h line 313)
 		//TODO
@@ -47,6 +53,22 @@ public class DTSort {
 	// DTMerge algorithm (Algorithm 3 in paper)
 	private static void merge(int[] A, Bucket... B) {
 		//TODO
+	}
+	
+	// Integer hashing method provided by ParlayLib
+	// Used in sampling for DTSort
+	// Probably wont produce the same value as c++ version though due to lack
+	//  of unsigned ints in Java
+	private static long hash64(long u) {
+		long v = u * 3935559000370003845l + 2691343689449507681l;
+		v ^= v >> 21;
+		v ^= v << 37;
+		v ^= v >> 4;
+		v *= 4768777513237032717l;
+		v ^= v << 20;
+		v ^= v >> 41;
+		v ^= v << 5;
+		return v;
 	}
 	
 	/**
