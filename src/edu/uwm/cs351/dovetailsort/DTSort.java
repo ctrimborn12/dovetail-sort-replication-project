@@ -87,7 +87,7 @@ public class DTSort {
 		// Light buckets (pseudocode lines 7-8)
 		HashMap<Integer, Integer> lightKeys = new HashMap<Integer, Integer>(); // l in pseudocode
 		for (int i = 0; i < ((2 ^ DIGIT_SIZE) - 1); i++) { // 0 to 2^y-1
-			lightKeys.put(i >> (Integer.SIZE - (d * DIGIT_SIZE)), -1);
+			lightKeys.put(i, -1);
 		}
 		
 		//TODO: pseudocode lines 9+
