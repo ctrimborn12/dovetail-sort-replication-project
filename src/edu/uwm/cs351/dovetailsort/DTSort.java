@@ -94,5 +94,12 @@ public class DTSort {
 			DTSort.merge(A, B);
 		}
 		
+		/**
+		 * Integer hashing method provided by ParlayLib
+		 * @param u 64-bit integer to be hashed
+		 */
+		public static long hash64(long u) {
+			return DTSort.hash64(u);
+		}
 	}
 }

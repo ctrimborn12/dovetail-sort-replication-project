@@ -35,5 +35,23 @@ public class TestInternals extends TestCase {
 		int[] e = DTSort.Spy.sort(d, Integer.SIZE);
 		assertTrue(Arrays.equals(d, e));
 	}
+	
+	// hash64 tests
+	// Note: C++ version produces:
+	// 42 -> 14558803520972736065
+	// 117 -> 9160925386179017608
+	// 865468 -> 13698859393726546679
+	
+	public void testB1() {
+		assertEquals(DTSort.Spy.hash64(42), DTSort.Spy.hash64(42));
+		assertEquals(DTSort.Spy.hash64(117), DTSort.Spy.hash64(117));
+		assertEquals(DTSort.Spy.hash64(865468), DTSort.Spy.hash64(865468));
+	}
+	
+	public void testB2() {
+		assertFalse(DTSort.Spy.hash64(42) == DTSort.Spy.hash64(117));
+		assertFalse(DTSort.Spy.hash64(117) == DTSort.Spy.hash64(865468));
+		assertFalse(DTSort.Spy.hash64(865468) == DTSort.Spy.hash64(42));
+	}
 
 }
