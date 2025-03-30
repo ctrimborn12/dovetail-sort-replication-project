@@ -73,8 +73,14 @@ public class DTSort {
 			if (count.containsKey(i)) count.put(i, count.get(i) + 1);
 		}
 		ArrayList<Integer> multSubSamples = new ArrayList<Integer>(); // S' in pseudocode
-		for (Integer i: count.keySet()) {
+		for (Integer i : count.keySet()) {
 			if (count.get(i) > 1) multSubSamples.add(i);
+		}
+		
+		// Heavy buckets (pseudocode lines 5-6)
+		HashMap<Integer, Integer> heavyKeys = new HashMap<Integer, Integer>(); // h in pseudocode
+		for (Integer i : multSubSamples) {
+			heavyKeys.put(i >> (Integer.SIZE - d), i); // TODO: work out how many bits to do at a time
 		}
 		
 		//TODO: pseudocode lines 5+
