@@ -13,7 +13,7 @@ import edu.uwm.cs351.dovetailsort.ParallelWork.*;
 public class DTSort {
 	
 	private static final int INTEGER_SORT_BASE_CASE_SIZE = 1 << 14;	//TODO: experiment with this, feels unnecessarily massive
-	private static final int DIGIT_SIZE = 1; // TODO: work out how many bits to do at a time
+	private static final int DIGIT_SIZE = (int)Math.sqrt(Math.log(Integer.SIZE)); // TODO: work out how many bits to do at a time (γ)
 	
 	/**
 	 * Sort an integer array using a variant of MSD radix sort
@@ -26,7 +26,6 @@ public class DTSort {
 	
 	// DTSort algorithm (Algorithm 2 in paper)
 	private static int[] sort(int[] A, int d) {
-		//TODO: work out how many bits to do at a time
 		//TODO: efficiency
 		
 		//Base cases
