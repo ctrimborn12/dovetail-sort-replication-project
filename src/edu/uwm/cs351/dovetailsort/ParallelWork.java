@@ -1,31 +1,28 @@
 package edu.uwm.cs351.dovetailsort;
 
-import java.util.List;
-
 public class ParallelWork {
 
-	public static int threadCounter = 0;
+	public static enum Interleaving {
+		PARALLEL,
+		SEQUENTIAL,
+		REVERSE,
+		COMPOUND
+	};
 
+	public static int CompoundThreads = 4;
+	public static Interleaving nextInter = Interleaving.PARALLEL;
+	public static boolean rotate = true;
 
-	public static void forEach(Runnable... r) {
-		Thread[] threads = new Thread[r.length];
-
-		for (int i = 0; i < r.length; i++) {
-			final Runnable task = r[i];
-			threads[i] = new Thread (new Runnable() {
-				public void run() {
-					try {
-						task.run();
-						threadCounter++;
-					} catch (Exception e) {
-						System.err.println("Task failed: " + e.getMessage());
-						e.printStackTrace();
-					}
-				}
-			});
-			threads[i].start();
+	private static void tryCatchRun(Runnable task) {
+		try {
+			task.run();
+		} catch (Exception e) {
+			System.err.println("Task failed: " + e.getMessage());
+			e.printStackTrace();
 		}
+	}
 
+	private static void joinAll(Thread[] threads) {
 		for (Thread thread : threads) {
 			try {
 				thread.join();
@@ -35,53 +32,65 @@ public class ParallelWork {
 		}
 	}
 
-	//constructor for the Bucket object//
-	//still need a key constructor//
-	
-	static class Key{}
-	
-	static class Bucket {
-		int start;
-		int size;
-		boolean isLight;
 
-		public Bucket() {
-		}
+	public static void forEach(Runnable... r) {
+		Interleaving mode = nextInter;
 
-		public Bucket(int start, int size, boolean isLight) {
-			this.start = start;
-			this.size = size;
-			this.isLight = isLight;
-		}
-	}
+		switch (mode) {
+		case PARALLEL:
 
+			Thread[] threads = new Thread[r.length];
 
-//Attempt to execute the forEach class within the psuedocode line 16 for Recursion
-
-	public static void parallelSortLightBuckets (Key [] A, List<Bucket> lightBuckets, int nextDigit) {
-		if (lightBuckets.isEmpty()) return;
-		
-		Runnable[] lightTasks = new Runnable [lightBuckets.size()];
-		
-		for (int i =0; i < lightBuckets.size(); i++) {
-			final Bucket bucket = lightBuckets.get(i);
-			
-			lightTasks[i] = new Runnable() {
-				@Override
-				public void run() {
-					Key[] subArray = new Key[bucket.size];
-					for (int j = 0; j < bucket.size; j++) {
-						subArray[j] = A[bucket.start + j];
+			for (int i = 0; i < r.length; i++) {
+				final Runnable task = r[i];
+				threads[i] = new Thread (new Runnable() {
+					public void run() {
+						tryCatchRun(task);
 					}
-					for (int j = 0; j < bucket.size; j++) {
-						A[bucket.start + j] = subArray[j];
+				});
+				threads[i].start();
+			}
+
+			joinAll(threads);
+			break;
+
+		case SEQUENTIAL:
+			for (Runnable task : r) {
+				tryCatchRun(task);
+			}
+			break;
+
+		case REVERSE:
+			for (int i = r.length - 1; i >= 0; i--) {
+				tryCatchRun (r[i]);
+			}
+			break;
+
+		case COMPOUND:
+			Thread[] compoundThreads = new Thread[CompoundThreads];
+			final int interval = CompoundThreads;
+
+			for (int i = 0; i < CompoundThreads; i++) {
+				final int threadIndex = i;
+				compoundThreads[i] = new Thread(new Runnable() {
+					public void run() {
+						for (int j = threadIndex; j < r.length; j += interval) {
+							tryCatchRun(r[j]);
+						}
 					}
-				}
-			};
+				});
+				compoundThreads[i].start();
+			}
+
+			joinAll(compoundThreads);
+			break;
 		}
-		forEach(lightTasks);
+
+		if (rotate) {
+			int nextMode = (mode.ordinal() + 1) % Interleaving.values().length;
+			nextInter = Interleaving.values()[nextMode];
+		}
 	}
 }
-
 	
 	
