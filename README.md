@@ -72,9 +72,9 @@ These can be from other open source projects, as long as you credit them
 - Testing class stubs
 
 - Added enumerations of sequential, reverse, and compound to ParallelWork.java.
-	-Added the rotate boolean variable into the method to navigate through the enumerations.
-	-Helper methods for each enumeration to utilize
--Started the ParallelWork to make sure that the running in parallel is working.
-	-Created 4 threads to run and make sure it is less than tasks * sleep when set to PARALLEL.
-	-Confirm at least four of the tasks are being processed at the same time.
+-Added the rotate boolean variable into the method to navigate through the enumerations.
+-Helper methods for each enumeration to utilize.
+-Started the TestParallel to make sure that the running in parallel is working.
+-Created 4 threads to run and make sure it is less than tasks * sleep when set to PARALLEL.
+-Confirm at least four of the tasks are being processed at the same time.
 
