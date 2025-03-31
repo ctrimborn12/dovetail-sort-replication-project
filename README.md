@@ -78,4 +78,5 @@ These can be from other open source projects, as long as you credit them
 - Started the TestParallel to make sure that the running in parallel is working.
 	- Created 4 threads to run and make sure it is less than tasks * sleep when set to PARALLEL.
 	- Confirm at least four of the tasks are being processed at the same time.
-
+- Began implementing TestEfficiency to ensure that the sorting runs in a reasonable time
+	- Created 2 tests that generate large lists that contain duplicate key
