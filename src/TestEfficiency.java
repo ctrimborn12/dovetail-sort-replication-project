@@ -1,9 +1,44 @@
 import junit.framework.TestCase;
+import java.util.Random;
+import edu.uwm.cs351.dovetailsort.DTSort;
+
+
 
 public class TestEfficiency extends TestCase {
 
-	protected void setUp() throws Exception {
+    private Random r;
+
+    @Override
+    protected void setUp() throws Exception {
+    	r = new Random();
 		super.setUp();
 	}
+    
+    private static final int MAX_LENGTH = 1 << 20; // Over 1 million elements
+    private static final int KEY_RANGE = 1 << 16;  // Limited key range to introduce duplicates
+    
+    public void test01() {
+        int[] array = new int[MAX_LENGTH];
+        // Generate an array with duplicate keys
+        for (int i = 0; i < MAX_LENGTH; i++) {
+            int key = r.nextInt(KEY_RANGE); // Randomly generated keys within a smaller range than length of array
+            array[i] = key;
+        }
 
+        int[] sortedArray = DTSort.sort(array);
+
+    }
+
+
+    public void test02() {
+        // Test sorting a large array with a lot of duplicate keys
+        int[] array = new int[MAX_LENGTH];
+        for (int i = 0; i < MAX_LENGTH; i++) {
+        	int key = r.nextInt(KEY_RANGE / 20);
+            array[i] = key;
+        }
+
+        int[] sortedArray = DTSort.sort(array);
+    }
 }
+   
