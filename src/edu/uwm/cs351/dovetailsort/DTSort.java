@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 
-import edu.uwm.cs351.dovetailsort.ParallelWork.*;
+import edu.uwm.cs351.dovetailsort.ParallelWork;
 
 /**
  * Java implementation of the DovetailSort algorithm described in 
@@ -136,7 +136,17 @@ public class DTSort {
 		}
 		
 		// Recursive sort (pseudocode line 16, integer_sort.h line 337)
-		//TODO
+		Runnable[] tasks = new Runnable[buckets.length];
+		for (int i = 0; i < buckets.length; i++) {
+			final int id = i;
+			tasks[i] = new Runnable() {
+				public void run() {
+					System.arraycopy(sort(Arrays.copyOfRange(A, buckets[id].start, buckets[id].start + buckets[id].size), d - 1),
+							0, A, buckets[id].start, buckets[id].size);
+				}
+			};
+		}
+		ParallelWork.forEach(tasks);
 		
 		// Dovetail merging (pseudocode line 17, integer_sort.h line 376?)
 		//TODO
