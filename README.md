@@ -71,7 +71,6 @@ These can be from other open source projects, as long as you credit them
 	- Started implementation on "Sampling" section (Pseudocode lines 3-14)
 - Testing class stubs
 
-
 - Added enumerations of sequential, reverse, and compound to ParallelWork.java.
 	- Added the rotate boolean variable into the method to navigate through the enumerations.
 	- Helper methods for each enumeration to utilize.
@@ -80,3 +79,5 @@ These can be from other open source projects, as long as you credit them
 	- Confirm at least four of the tasks are being processed at the same time.
 - Began implementing TestEfficiency to ensure that the sorting runs in a reasonable time
 	- Created 2 tests that generate large lists that contain duplicate key
+	
+### Milestone #5 (2025/4/13)
