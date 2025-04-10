@@ -123,11 +123,15 @@ public class DTSort {
 		int k = 0;
 		for (int i = 0; i < buckets.length; i++) {
 			if (buckets[i].key == -1) { // light key
+				buckets[i].start = k;
+				buckets[i].size = lite.get(buckets[i].msd).size();
 				for (int j : lite.get(buckets[i].msd)) {
 					A[k] = j;
 					k++;
 				}
 			} else { // heavy key
+				buckets[i].start = k;
+				buckets[i].size = hevy.get(buckets[i].key);
 				for (int j = hevy.get(buckets[i].key); j > 0; j++) {
 					A[k] = buckets[i].key;
 					k++;
