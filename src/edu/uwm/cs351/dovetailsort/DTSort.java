@@ -94,15 +94,20 @@ public class DTSort {
 		}
 		
 		// Merge buckets (pseudocode line 9)
-		//TODO
+		Bucket[] buckets = new Bucket[heavyKeys.length + lightKeys.length];
+		System.arraycopy(heavyKeys, 0, buckets, 0, heavyKeys.length);
+		System.arraycopy(lightKeys, 0, buckets, heavyKeys.length, lightKeys.length);
+		Arrays.sort(buckets, (Bucket a, Bucket b) -> {
+			return a.msd == b.msd ? a.msd - b.msd : a.key - b.key;
+		});
 		
-		// Set up hash and lookup tables (pseudocode line 10-14)
-		//TODO
+		// Assign bucket ids (pseudocode line 10-14)
+		for (int i = 0; i < buckets.length; i++) buckets[i].id = i;
 		
 		// Sort buckets (pseudocode line 15, integer_sort.h line 313)
 		//TODO
 		
-		// Recursing (pseudocode line 16, integer_sort.h line 337)
+		// Recursive sort (pseudocode line 16, integer_sort.h line 337)
 		//TODO
 		
 		// Dovetail merging (pseudocode line 17, integer_sort.h line 376?)
