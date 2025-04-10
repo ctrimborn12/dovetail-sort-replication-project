@@ -102,10 +102,38 @@ public class DTSort {
 		});
 		
 		// Assign bucket ids (pseudocode line 10-14)
-		for (int i = 0; i < buckets.length; i++) buckets[i].id = i;
+		HashMap<Integer, Integer> H = new HashMap<Integer, Integer>();
+		HashMap<Integer, Integer> L = new HashMap<Integer, Integer>();
+		for (int i = 0; i < buckets.length; i++) {
+			buckets[i].id = i;
+			if (buckets[i].key == -1) L.put(buckets[i].msd, i); // light key
+			else H.put(buckets[i].key, i); // heavy key
+		}
 		
-		// Sort buckets (pseudocode line 15, integer_sort.h line 313)
-		//TODO
+		// Sort buckets (counting sort) (pseudocode line 15, integer_sort.h line 313)
+		HashMap<Integer, Integer> hevy = new HashMap<Integer, Integer>();
+		HashMap<Integer, ArrayList<Integer>> lite = new HashMap<Integer, ArrayList<Integer>>();
+		for (int i = 0; i < A.length; i++) {
+			if (H.containsKey(A[i])) hevy.put(A[i], hevy.getOrDefault(A[i], 0) + 1); // heavy key
+			else { // light key
+				if (!lite.containsKey(A[i] >> (Integer.SIZE - (d * DIGIT_SIZE)))) lite.put(A[i] >> (Integer.SIZE - (d * DIGIT_SIZE)), new ArrayList<Integer>());
+				lite.get(A[i] >> (Integer.SIZE - (d * DIGIT_SIZE))).add(A[i]);
+			}
+		}
+		int k = 0;
+		for (int i = 0; i < buckets.length; i++) {
+			if (buckets[i].key == -1) { // light key
+				for (int j : lite.get(buckets[i].msd)) {
+					A[k] = j;
+					k++;
+				}
+			} else { // heavy key
+				for (int j = hevy.get(buckets[i].key); j > 0; j++) {
+					A[k] = buckets[i].key;
+					k++;
+				}
+			}
+		}
 		
 		// Recursive sort (pseudocode line 16, integer_sort.h line 337)
 		//TODO
