@@ -78,18 +78,14 @@ public class DTSort {
 		}
 		
 		// Heavy buckets (pseudocode lines 5-6)
-		//HashMap<Integer, Integer> heavyKeys = new HashMap<Integer, Integer>(); // h in pseudocode
-		Bucket[] heavyKeys = new Bucket[multSubSamples.size()];
+		Bucket[] heavyKeys = new Bucket[multSubSamples.size()]; // h in pseudocode
 		for (Integer i : multSubSamples) {
-			//heavyKeys.put(i >> (Integer.SIZE - (d * DIGIT_SIZE)), i);
 			heavyKeys[i] = new Bucket(i >> (Integer.SIZE - (d * DIGIT_SIZE)), i);
 		}
 		
 		// Light buckets (pseudocode lines 7-8)
-		//HashMap<Integer, Integer> lightKeys = new HashMap<Integer, Integer>(); // l in pseudocode
-		Bucket[] lightKeys = new Bucket[(2 ^ DIGIT_SIZE) - 1];
+		Bucket[] lightKeys = new Bucket[(2 ^ DIGIT_SIZE) - 1]; // l in pseudocode
 		for (int i = 0; i < ((2 ^ DIGIT_SIZE) - 1); i++) { // 0 to 2^γ-1
-			//lightKeys.put(i, -1);
 			lightKeys[i] = new Bucket(i, -1);
 		}
 		
