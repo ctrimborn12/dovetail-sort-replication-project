@@ -40,5 +40,28 @@ public class TestEfficiency extends TestCase {
 
         int[] sortedArray = DTSort.sort(array);
     }
+
+
+
+	public void test03() {
+		// Test array that is nearly sorted with lots of duplicates
+		int[] array = new int[MAX_LENGTH];
+		for (int i = 0; i < MAX_LENGTH; i++) {
+			int key = r.nextInt(KEY_RANGE / 20);
+			array[i] = key;
+		}
+		
+		int numSwaps = MAX_LENGTH / 100;
+		
+		for(int i = 0; i < numSwaps; i++) {
+			int firstSwap = r.nextInt(MAX_LENGTH);
+			int nextSwap = r.nextInt(MAX_LENGTH);
+			int temp = array[firstSwap];
+			array[firstSwap] = array[nextSwap];
+			array[nextSwap] = temp;
+		}
+		
+		int[] sortedArray = DTSort.sort(array);
+	}
 }
    
