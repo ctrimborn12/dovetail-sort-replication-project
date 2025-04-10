@@ -78,27 +78,34 @@ public class DTSort {
 		}
 		
 		// Heavy buckets (pseudocode lines 5-6)
-		HashMap<Integer, Integer> heavyKeys = new HashMap<Integer, Integer>(); // h in pseudocode
+		//HashMap<Integer, Integer> heavyKeys = new HashMap<Integer, Integer>(); // h in pseudocode
+		Bucket[] heavyKeys = new Bucket[multSubSamples.size()];
 		for (Integer i : multSubSamples) {
-			heavyKeys.put(i >> (Integer.SIZE - (d * DIGIT_SIZE)), i); 
+			//heavyKeys.put(i >> (Integer.SIZE - (d * DIGIT_SIZE)), i);
+			heavyKeys[i] = new Bucket(i >> (Integer.SIZE - (d * DIGIT_SIZE)), i);
 		}
 		
 		// Light buckets (pseudocode lines 7-8)
-		HashMap<Integer, Integer> lightKeys = new HashMap<Integer, Integer>(); // l in pseudocode
-		for (int i = 0; i < ((2 ^ DIGIT_SIZE) - 1); i++) { // 0 to 2^y-1
-			lightKeys.put(i, -1);
+		//HashMap<Integer, Integer> lightKeys = new HashMap<Integer, Integer>(); // l in pseudocode
+		Bucket[] lightKeys = new Bucket[(2 ^ DIGIT_SIZE) - 1];
+		for (int i = 0; i < ((2 ^ DIGIT_SIZE) - 1); i++) { // 0 to 2^γ-1
+			//lightKeys.put(i, -1);
+			lightKeys[i] = new Bucket(i, -1);
 		}
 		
-		//TODO: pseudocode lines 9+
-		
-		
-		//Distributing (pseudocode line 15, integer_sort.h line 313)
+		// Merge buckets (pseudocode line 9)
 		//TODO
 		
-		//Recursing (pseudocode line 16, integer_sort.h line 337)
+		// Set up hash and lookup tables (pseudocode line 10-14)
 		//TODO
 		
-		//Dovetail merging (pseudocode line 17, integer_sort.h line 376?)
+		// Sort buckets (pseudocode line 15, integer_sort.h line 313)
+		//TODO
+		
+		// Recursing (pseudocode line 16, integer_sort.h line 337)
+		//TODO
+		
+		// Dovetail merging (pseudocode line 17, integer_sort.h line 376?)
 		//TODO
 		
 		return null;
@@ -135,6 +142,19 @@ public class DTSort {
 			a++;
 		}
 		return a;
+	}
+	
+	private static class Bucket {
+		public int start;
+		public int size;
+		public int key;
+		public int msd;
+		public int id;
+		
+		public Bucket(int d, int k) {
+			this.msd = d;
+			this.key = k;
+		}
 	}
 	
 	/**
