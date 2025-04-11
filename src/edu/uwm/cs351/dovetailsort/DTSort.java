@@ -26,7 +26,7 @@ public class DTSort {
 	private static int[] sort(int[] A, int d) {
 		//TODO: efficiency
 		
-		//Base cases
+		//Base cases (pseudocode lines 1-2)
 		if (d == 0) return A;
 		if (A.length < INTEGER_SORT_BASE_CASE_SIZE) {
 			Arrays.sort(A);
@@ -77,7 +77,7 @@ public class DTSort {
 			return a.msd == b.msd ? a.msd - b.msd : a.key - b.key;
 		});
 		
-		// Assign bucket ids (pseudocode line 10-14)
+		// Assign bucket ids (pseudocode lines 10-14)
 		HashMap<Integer, Integer> H = new HashMap<Integer, Integer>();
 		HashMap<Integer, Integer> L = new HashMap<Integer, Integer>();
 		for (int i = 0; i < buckets.length; i++) {
@@ -128,7 +128,7 @@ public class DTSort {
 		}
 		ParallelWork.forEach(tasks);
 		
-		// Dovetail merging (pseudocode line 17-19, integer_sort.h line 376?)
+		// Dovetail merging (pseudocode lines 17-19, integer_sort.h line 376?)
 		tasks = new Runnable[(int)Math.pow(2, DIGIT_SIZE)];
 		for (int i = 0; i < (int)Math.pow(2, DIGIT_SIZE); i++) {
 			final int msd = i;
@@ -145,13 +145,30 @@ public class DTSort {
 				}
 			};
 		}
+		ParallelWork.forEach(tasks);
 		
 		return A;
 	}
 	
 	// DTMerge algorithm (Algorithm 3 in paper)
 	private static void merge(int[] A, Bucket... B) {
-		//TODO
+		// Get starting indices for heavy buckets when sorted (pseudocode line 1)
+		int offset = 0;
+		int[] p = new int[B.length]; // p[0] unused
+		for (int i = 1; i < B.length; i++) {
+			p[i] = Arrays.binarySearch(A, 0, B[0].size, B[i].key) + offset;
+			offset += B[i].size;
+		}
+		
+		int hKeys = 0;
+		for (int i = 1; i < B.length; i++) hKeys += B[i].size;
+		if (B[0].size <= hKeys) { // More heavy keys than light (pseudocode lines 2-12)
+			// Copy light keys out and merge
+			//TODO
+		} else { // More light keys than heavy (pseudocode line 13)
+			// Copy heavy keys out and merge
+			//TODO
+		}
 	}
 	
 	// Integer hashing method provided by ParlayLib
