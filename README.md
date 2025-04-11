@@ -81,3 +81,6 @@ These can be from other open source projects, as long as you credit them
 	- Created 2 tests that generate large lists that contain duplicate key
 	
 ### Milestone #5 (2025/4/13)
+
+- Initial DTSort implementation complete
+	- Needs testing
