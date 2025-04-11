@@ -149,15 +149,21 @@ public class DTSort {
 		ParallelWork.forEach(tasks);
 		
 		// Dovetail merging (pseudocode line 17-19, integer_sort.h line 376?)
+		tasks = new Runnable[(int)Math.pow(2, DIGIT_SIZE)];
 		for (int i = 0; i < (int)Math.pow(2, DIGIT_SIZE); i++) {
-			ArrayList<Bucket> b = new ArrayList<Bucket>();
-			for (int j = 0; j < buckets.length; j++) {	// TODO: reduce unnecessary looping here
-				if (buckets[j].msd == i) b.add(buckets[j]);
-			}
-			if (!b.isEmpty()) {
-				Bucket[] zone = new Bucket[b.size()];
-				merge(A, b.toArray(zone));
-			}
+			final int msd = i;
+			tasks[i] = new Runnable() {
+				public void run() {
+					ArrayList<Bucket> b = new ArrayList<Bucket>();
+					for (int j = 0; j < buckets.length; j++) {
+						if (buckets[j].msd == msd) b.add(buckets[j]);
+					}
+					if (!b.isEmpty()) {
+						Bucket[] zone = new Bucket[b.size()];
+						merge(A, b.toArray(zone));
+					}
+				}
+			};
 		}
 		
 		return A;
