@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 
-import edu.uwm.cs351.dovetailsort.ParallelWork;
-
 /**
  * Java implementation of the DovetailSort algorithm described in 
  * https://doi.org/10.1145/3627535.3638483
@@ -42,24 +40,6 @@ public class DTSort {
 		for (int i = 0; i < num_samples; i++) {
 			samples[i] = A[(int)Long.remainderUnsigned(hash64((long)i), (long)num_samples)];
 		}
-		
-//		int bits_mask = 0;
-//		for (int i = 0; i < d; i++) {
-//			bits_mask |= 1 << i;
-//		}
-//		
-//		int max_sample = samples[samples.length-1] & bits_mask;
-//		
-//		int top_bits;
-//		if (max_sample == Integer.MAX_VALUE) { // to avoid overflow apparently
-//			top_bits = Integer.SIZE * 8;
-//		} else {
-//			top_bits = log2_up(max_sample + 1);
-//		}
-//		int overflow = 0;
-//		for (int i = 0; i < top_bits; i++) { 
-//			overflow |= 1 << i;
-//		}
 		
 		// Pseudocode line 4
 		// probably really inefficient, come back to this later
