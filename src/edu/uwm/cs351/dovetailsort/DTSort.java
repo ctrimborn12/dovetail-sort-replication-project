@@ -21,7 +21,7 @@ public class DTSort {
 	 * @return the sorted array
 	 */
 	public static int[] sort(int[] A) {
-		return sort(A, Integer.SIZE);
+		return sort(A, Integer.SIZE / DIGIT_SIZE);
 	}
 	
 	// DTSort algorithm (Algorithm 2 in paper)
@@ -84,8 +84,8 @@ public class DTSort {
 		}
 		
 		// Light buckets (pseudocode lines 7-8)
-		Bucket[] lightKeys = new Bucket[(2 ^ DIGIT_SIZE) - 1]; // l in pseudocode
-		for (int i = 0; i < ((2 ^ DIGIT_SIZE) - 1); i++) { // 0 to 2^γ-1
+		Bucket[] lightKeys = new Bucket[((int)Math.pow(2, DIGIT_SIZE)) - 1]; // l in pseudocode
+		for (int i = 0; i < (((int)Math.pow(2, DIGIT_SIZE)) - 1); i++) { // 0 to 2^γ-1
 			lightKeys[i] = new Bucket(i, -1);
 		}
 		
@@ -148,10 +148,19 @@ public class DTSort {
 		}
 		ParallelWork.forEach(tasks);
 		
-		// Dovetail merging (pseudocode line 17, integer_sort.h line 376?)
-		//TODO
+		// Dovetail merging (pseudocode line 17-19, integer_sort.h line 376?)
+		for (int i = 0; i < (int)Math.pow(2, DIGIT_SIZE); i++) {
+			ArrayList<Bucket> b = new ArrayList<Bucket>();
+			for (int j = 0; j < buckets.length; j++) {	// TODO: reduce unnecessary looping here
+				if (buckets[j].msd == i) b.add(buckets[j]);
+			}
+			if (!b.isEmpty()) {
+				Bucket[] zone = new Bucket[b.size()];
+				merge(A, b.toArray(zone));
+			}
+		}
 		
-		return null;
+		return A;
 	}
 	
 	// DTMerge algorithm (Algorithm 3 in paper)
