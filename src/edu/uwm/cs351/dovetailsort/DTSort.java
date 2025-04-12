@@ -164,7 +164,10 @@ public class DTSort {
 		for (int i = 1; i < B.length; i++) hKeys += B[i].size;
 		if (B[0].size <= hKeys) { // More heavy keys than light (pseudocode lines 2-12)
 			// Copy light keys out and merge
-			//TODO
+			int[] T = Arrays.copyOfRange(A, 0, B[0].size);
+			for (int i = 1; i < B.length; i++) {
+				//TODO
+			}
 		} else { // More light keys than heavy (pseudocode line 13)
 			// Copy heavy keys out and merge
 			//TODO
@@ -197,6 +200,17 @@ public class DTSort {
 			a++;
 		}
 		return a;
+	}
+	
+	// Flip the the elements from start (inclusive) to end (exclusive)
+	// Assumes valid range indices
+	private static void flip(int[] A, int start, int end) {
+		int temp;
+		for (int i = start, j = end - 1; i < j; i++, j--) {
+			temp = A[i];
+			A[i] = A[j];
+			A[j] = temp;
+		}
 	}
 	
 	private static class Bucket {
