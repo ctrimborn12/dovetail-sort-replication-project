@@ -165,12 +165,44 @@ public class DTSort {
 		if (B[0].size <= hKeys) { // More heavy keys than light (pseudocode lines 2-12)
 			// Copy light keys out and merge
 			int[] T = Arrays.copyOfRange(A, 0, B[0].size);
-			for (int i = 1; i < B.length; i++) {
-				//TODO
+			for (int i = 1; i < B.length; i++) { // Move heavy buckets into position (pseudocode lines 3-11)
+				if (B[i].start < p[i] + B[i].size || B[i].start + B[i].size > p[i]) { // current and final positions overlap
+					flip(A, B[i].start, B[i].start + B[i].size);
+					flip(A, p[i], B[i].start + B[i].size);
+				} else {
+					Runnable[] tasks = new Runnable[B[i].size];
+					for (int j = 0; j < tasks.length; j++) {
+						final int idx = j;
+						final int buk = i;
+						tasks[j] = new Runnable() {
+							public void run() {
+								A[p[buk] + idx] = A[B[buk].start + idx];
+							}
+						};
+					}
+					ParallelWork.forEach(tasks);
+				}
+			}
+			// Move light records into position (pseudocode line 12)
+			int t = 0;
+			int a = 0;
+			for (int b = 1; b < p.length;) {
+				if (a == p[b]) { // Skip sections where heavy buckets are
+					a = p[b] + B[b].size;
+					b++;
+				}
+				A[a] = T[t];
+				t++;
+				a++;
+			}
+			while (a < A.length) { // Section after the last heavy bucket
+				A[a] = T[t];
+				t++;
+				a++;
 			}
 		} else { // More light keys than heavy (pseudocode line 13)
 			// Copy heavy keys out and merge
-			//TODO
+			// TODO
 		}
 	}
 	
