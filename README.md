@@ -91,5 +91,5 @@ These can be from other open source projects, as long as you credit them -->
 	
 ### Milestone #5 (2025/4/13)
 
-- Initial DTSort implementation complete
+- Initial DTSort and DTMerge implementations complete
 	- Needs testing
