@@ -279,36 +279,4 @@ public class DTSort {
 			this.key = k;
 		}
 	}
-	
-	/**
-	 * Used for internal testing
-	 */
-	public static class Spy {
-		/**
-		 * Sort an integer array using a variant of MSD radix sort
-		 * @param A integer array to be sorted
-		 * @param d number of digits remaining to be sorted
-		 * @return the sorted array
-		 */
-		public static int[] sort(int[] A, int d) {
-			return DTSort.sort(A, d);
-		}
-		
-		/**
-		 * Merge sorted sequences
-		 * @param A integer array being sorted
-		 * @param B consecutive buckets to be merged
-		 */
-		public static void merge(int[] A, Bucket... B) {
-			DTSort.merge(A, B);
-		}
-		
-		/**
-		 * Integer hashing method provided by ParlayLib
-		 * @param u 64-bit integer to be hashed
-		 */
-		public static long hash64(long u) {
-			return DTSort.hash64(u);
-		}
-	}
 }
