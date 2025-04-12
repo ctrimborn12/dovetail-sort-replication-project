@@ -34,14 +34,23 @@ https://github.com/ucrparlay/DovetailSort
 
 ### Main classes
 
-What classes will you implement to demonstrate the technique of the paper?
+<!--- What classes will you implement to demonstrate the technique of the paper? -->
 
-- Sylvester: I worked on the implementation of ParallelWork. This class will contain a nested class forEach that will create and start the threads that are required within the recursion and DTMerge sections of the psuedocode.
+- DTSort
+	- Contains the public sorting method using DovetailSort 
+	- Private recursive DTSort and DTMerge methods as specified in the paper
+	- Minor private helper methods
 
 ### Helper classes
 
-Are there any helpers you need to implement?
-These can be from other open source projects, as long as you credit them
+<!--- Are there any helpers you need to implement?
+These can be from other open source projects, as long as you credit them -->
+
+- Sylvester: I worked on the implementation of ParallelWork. This class will contain a nested class forEach that will create and start the threads that are required within the recursion and DTMerge sections of the psuedocode.
+
+- Bucket
+	- Stores location, key, and msd information for use by DTSort and DTMerge
+	- Stores indices of primary array instead of maintaining its own copy
 
 ### Test Suites
 
