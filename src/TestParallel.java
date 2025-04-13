@@ -60,7 +60,7 @@ public class TestParallel extends TestCase {
 		assertTrue (concurrentTasks > 3);
 	}
 	
-	//test sequential order of threads
+	//test sequential
 	
 	public void testSequentialMode() {
 		
@@ -81,7 +81,7 @@ public class TestParallel extends TestCase {
 		assertEquals("task 4 not fourth", Integer.valueOf(4), taskOrder.get(3));
 	}
 	
-	//test reverse order of threads
+	//test reverse
 	
 	public void testReverseMode() {
 		ParallelWork.nextInter = ParallelWork.Interleaving.REVERSE;
