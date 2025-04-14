@@ -26,6 +26,7 @@ public class TestEfficiency extends TestCase {
         }
 
         int[] sortedArray = DTSort.sort(array);
+        
 
     }
 
@@ -39,6 +40,7 @@ public class TestEfficiency extends TestCase {
         }
 
         int[] sortedArray = DTSort.sort(array);
+
     }
 
 
@@ -62,6 +64,16 @@ public class TestEfficiency extends TestCase {
 		}
 		
 		int[] sortedArray = DTSort.sort(array);
+	
+	}
+	
+	public void test04() {
+		// Test an array thats in reverse order
+	    int[] array = new int[MAX_LENGTH];
+	    for (int i = 0; i < MAX_LENGTH; i++) {
+	        array[i] = MAX_LENGTH - i;
+	    }
+	    int[] sortedArray = DTSort.sort(array);
 	}
 }
    
