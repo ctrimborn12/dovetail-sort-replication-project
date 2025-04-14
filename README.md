@@ -96,3 +96,5 @@ These can be from other open source projects, as long as you credit them -->
 	
  - Added more JUnit tests for TestParallel.java for all four ways to handle the threads
 	- Thought of more cases for an empty list of tasks, an exception thrown within one task will not cause a problem within the other threads, and make sure the forEach will call the appropriate emuneration for the next mode.
+
+- Added more efficiency tests for nearly sorted array and reverse order array	
