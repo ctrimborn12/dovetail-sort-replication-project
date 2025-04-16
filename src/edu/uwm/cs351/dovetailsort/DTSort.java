@@ -68,8 +68,8 @@ public class DTSort {
 		}
 		
 		// Light buckets (pseudocode lines 7-8)
-		Bucket[] lightKeys = new Bucket[((int)Math.pow(2, DIGIT_SIZE)) - 1]; // l in pseudocode
-		for (int i = 0; i < (((int)Math.pow(2, DIGIT_SIZE)) - 1); i++) { // 0 to 2^γ-1
+		Bucket[] lightKeys = new Bucket[((int)Math.pow(2, DIGIT_SIZE))]; // l in pseudocode
+		for (int i = 0; i <= (((int)Math.pow(2, DIGIT_SIZE)) - 1); i++) { // 0 to 2^γ-1
 			lightKeys[i] = new Bucket(i, -1);
 		}
 		
@@ -93,7 +93,7 @@ public class DTSort {
 		// Sort buckets (counting sort) (pseudocode line 15, integer_sort.h line 313)
 		HashMap<Integer, Integer> hevy = new HashMap<Integer, Integer>();
 		HashMap<Integer, ArrayList<Integer>> lite = new HashMap<Integer, ArrayList<Integer>>();
-		for (int i = 0; i < (((int)Math.pow(2, DIGIT_SIZE)) - 1); i++) { // 0 to 2^γ-1
+		for (int i = 0; i <= (((int)Math.pow(2, DIGIT_SIZE)) - 1); i++) { // 0 to 2^γ-1
 			lite.put(i, new ArrayList<Integer>());
 		}
 		for (int i = 0; i < A.length; i++) {
