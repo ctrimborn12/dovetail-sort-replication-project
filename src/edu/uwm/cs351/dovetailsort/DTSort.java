@@ -25,11 +25,13 @@ public class DTSort {
 	// DTSort algorithm (Algorithm 2 in paper)
 	private static int[] sort(int[] A, int d) {
 		//TODO: efficiency
+		//System.out.println(A.length + " " + d);
 		
 		//Base cases (pseudocode lines 1-2)
 		if (d == 0) return A;
 		if (A.length < INTEGER_SORT_BASE_CASE_SIZE) {
 			Arrays.sort(A);
+			
 			return A;
 		}
 		
@@ -50,7 +52,8 @@ public class DTSort {
 		}
 		HashMap<Integer, Integer> count = new HashMap<Integer, Integer>();
 		for (int i = 0; i < subsamples.length; i++) {
-			if (count.containsKey(i)) count.put(i, count.get(i) + 1);
+			if (!count.containsKey(subsamples[i])) count.put(subsamples[i], 0);
+			count.put(subsamples[i], count.get(subsamples[i]) + 1);
 		}
 		ArrayList<Integer> multSubSamples = new ArrayList<Integer>(); // S' in pseudocode
 		for (Integer i : count.keySet()) {
@@ -59,8 +62,8 @@ public class DTSort {
 		
 		// Heavy buckets (pseudocode lines 5-6)
 		Bucket[] heavyKeys = new Bucket[multSubSamples.size()]; // h in pseudocode
-		for (Integer i : multSubSamples) {
-			heavyKeys[i] = new Bucket(i >> (Integer.SIZE - (d * DIGIT_SIZE)), i);
+		for (int i = 0; i < multSubSamples.size(); i++) {
+			heavyKeys[i] = new Bucket(multSubSamples.get(i) >> (Integer.SIZE - (d * DIGIT_SIZE)), multSubSamples.get(i));
 		}
 		
 		// Light buckets (pseudocode lines 7-8)
