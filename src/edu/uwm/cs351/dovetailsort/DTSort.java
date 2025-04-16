@@ -12,6 +12,7 @@ public class DTSort {
 	
 	private static final int INTEGER_SORT_BASE_CASE_SIZE = 1 << 14;	//TODO: experiment with this, feels unnecessarily massive
 	private static final int DIGIT_SIZE = (int)Math.sqrt(Math.log(Integer.SIZE)); // TODO: work out how many bits to do at a time (γ)
+	private static final int MSD_MASK = (int)Math.pow(2, DIGIT_SIZE) - 1;
 	
 	/**
 	 * Sort an integer array using a variant of MSD radix sort
@@ -63,7 +64,7 @@ public class DTSort {
 		// Heavy buckets (pseudocode lines 5-6)
 		Bucket[] heavyKeys = new Bucket[multSubSamples.size()]; // h in pseudocode
 		for (int i = 0; i < multSubSamples.size(); i++) {
-			heavyKeys[i] = new Bucket(multSubSamples.get(i) >> (Integer.SIZE - (d * DIGIT_SIZE)), multSubSamples.get(i));
+			heavyKeys[i] = new Bucket(msd(multSubSamples.get(i), d), multSubSamples.get(i));
 		}
 		
 		// Light buckets (pseudocode lines 7-8)
@@ -77,7 +78,7 @@ public class DTSort {
 		System.arraycopy(heavyKeys, 0, buckets, 0, heavyKeys.length);
 		System.arraycopy(lightKeys, 0, buckets, heavyKeys.length, lightKeys.length);
 		Arrays.sort(buckets, (Bucket a, Bucket b) -> {
-			return a.msd == b.msd ? a.msd - b.msd : a.key - b.key;
+			return a.msd == b.msd ? a.key - b.key : a.msd - b.msd;
 		});
 		
 		// Assign bucket ids (pseudocode lines 10-14)
@@ -95,8 +96,8 @@ public class DTSort {
 		for (int i = 0; i < A.length; i++) {
 			if (H.containsKey(A[i])) hevy.put(A[i], hevy.getOrDefault(A[i], 0) + 1); // heavy key
 			else { // light key
-				if (!lite.containsKey(A[i] >> (Integer.SIZE - (d * DIGIT_SIZE)))) lite.put(A[i] >> (Integer.SIZE - (d * DIGIT_SIZE)), new ArrayList<Integer>());
-				lite.get(A[i] >> (Integer.SIZE - (d * DIGIT_SIZE))).add(A[i]);
+				if (!lite.containsKey(msd(A[i], d))) lite.put(msd(A[i], d), new ArrayList<Integer>());
+				lite.get(msd(A[i], d)).add(A[i]);
 			}
 		}
 		int k = 0;
@@ -111,7 +112,7 @@ public class DTSort {
 			} else { // heavy key
 				buckets[i].start = k;
 				buckets[i].size = hevy.get(buckets[i].key);
-				for (int j = hevy.get(buckets[i].key); j > 0; j++) {
+				for (int j = hevy.get(buckets[i].key); j > 0; j--) {
 					A[k] = buckets[i].key;
 					k++;
 				}
@@ -270,6 +271,12 @@ public class DTSort {
 		}
 	}
 	
+	// Return the most significant remaining digit
+	// Assumes (Integer.SIZE / DIGIT_SIZE) >= d > 0
+	private static int msd(int i, int d) {
+		return (i & (MSD_MASK << (d - 1))) >>> (d - 1);
+	}
+	
 	private static class Bucket {
 		public int start;
 		public int size;
@@ -277,9 +284,9 @@ public class DTSort {
 		public int msd;
 		public int id;
 		
-		public Bucket(int d, int k) {
-			this.msd = d;
-			this.key = k;
+		public Bucket(int msd, int key) {
+			this.msd = msd;
+			this.key = key;
 		}
 	}
 }
