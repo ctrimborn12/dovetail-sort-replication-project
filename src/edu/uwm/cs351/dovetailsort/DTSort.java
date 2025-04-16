@@ -93,12 +93,12 @@ public class DTSort {
 		// Sort buckets (counting sort) (pseudocode line 15, integer_sort.h line 313)
 		HashMap<Integer, Integer> hevy = new HashMap<Integer, Integer>();
 		HashMap<Integer, ArrayList<Integer>> lite = new HashMap<Integer, ArrayList<Integer>>();
+		for (int i = 0; i < (((int)Math.pow(2, DIGIT_SIZE)) - 1); i++) { // 0 to 2^γ-1
+			lite.put(i, new ArrayList<Integer>());
+		}
 		for (int i = 0; i < A.length; i++) {
 			if (H.containsKey(A[i])) hevy.put(A[i], hevy.getOrDefault(A[i], 0) + 1); // heavy key
-			else { // light key
-				if (!lite.containsKey(msd(A[i], d))) lite.put(msd(A[i], d), new ArrayList<Integer>());
-				lite.get(msd(A[i], d)).add(A[i]);
-			}
+			else lite.get(msd(A[i], d)).add(A[i]); // light key
 		}
 		int k = 0;
 		for (int i = 0; i < buckets.length; i++) {
