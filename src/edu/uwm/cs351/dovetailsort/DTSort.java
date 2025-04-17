@@ -12,7 +12,7 @@ public class DTSort {
 	
 	private static final int INTEGER_SORT_BASE_CASE_SIZE = 1 << 14;	//TODO: experiment with this, feels unnecessarily massive
 	private static final int DIGIT_SIZE = (int)Math.sqrt(Math.log(Integer.SIZE)); // TODO: work out how many bits to do at a time (γ)
-	private static final int MSD_MASK = (int)Math.pow(2, DIGIT_SIZE) - 1;
+	private static final int MSD_MASK = (1 << DIGIT_SIZE) - 1;
 	
 	/**
 	 * Sort an integer array using a variant of MSD radix sort
@@ -86,7 +86,6 @@ public class DTSort {
 		HashMap<Integer, Integer> H = new HashMap<Integer, Integer>();
 		HashMap<Integer, Integer> L = new HashMap<Integer, Integer>();
 		for (int i = 0; i < buckets.length; i++) {
-			buckets[i].id = i;
 			if (buckets[i].key == -1) L.put(buckets[i].msd, i); // light key
 			else H.put(buckets[i].key, i); // heavy key
 		}
@@ -249,18 +248,6 @@ public class DTSort {
 		return v;
 	}
 	
-	// Log base 2 method provided by Parlaylib
-	// Returns log base 2 rounded up
-	private static int log2_up(int i) {
-		int a = 0;
-		int b = i - 1;
-		while (b > 0) {
-			b = b >> 1;
-			a++;
-		}
-		return a;
-	}
-	
 	// Flip the the elements from start (inclusive) to end (exclusive)
 	// Assumes valid range indices
 	private static void flip(int[] A, int start, int end) {
@@ -283,7 +270,6 @@ public class DTSort {
 		public int size;
 		public int key;
 		public int msd;
-		public int id;
 		
 		public Bucket(int msd, int key) {
 			this.msd = msd;
