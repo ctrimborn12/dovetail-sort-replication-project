@@ -160,7 +160,7 @@ public class DTSort {
 		int offset = 0;
 		int[] p = new int[B.length]; // p[0] unused
 		for (int i = 1; i < B.length; i++) {
-			p[i] = Arrays.binarySearch(A, 0, B[0].size, B[i].key) + offset;
+			p[i] = -Arrays.binarySearch(A, 0, B[0].size, B[i].key) - 1 + offset;
 			offset += B[i].size;
 		}
 		
