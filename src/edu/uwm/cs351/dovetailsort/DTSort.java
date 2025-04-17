@@ -16,6 +16,7 @@ public class DTSort {
 	
 	/**
 	 * Sort an integer array using a variant of MSD radix sort
+	 * Array is sorted in place
 	 * @param A integer array to be sorted
 	 * @return the sorted array
 	 */
