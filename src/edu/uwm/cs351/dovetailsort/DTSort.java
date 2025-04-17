@@ -202,7 +202,7 @@ public class DTSort {
 				t++;
 				a++;
 			}
-			while (a < A.length) { // Section after the last heavy bucket
+			while (a < A.length && t < T.length) { // Section after the last heavy bucket
 				A[a] = T[t];
 				t++;
 				a++;
@@ -215,7 +215,7 @@ public class DTSort {
 			// Move light records into position
 			int curr = B[0].size - 1;
 			int dest = A.length - 1;
-			for (int b = B.length-1; b > 0;) {	// Start from end to avoid overwriting light records
+			for (int b = B.length-1; b > 0 && curr >= 0;) {	// Start from end to avoid overwriting light records
 				if (dest == p[b] + B[b].size - 1) {
 					dest = p[b] - 1;
 					b--;
