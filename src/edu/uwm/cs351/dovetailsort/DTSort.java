@@ -219,8 +219,8 @@ public class DTSort {
 				int curr = B[0].start + B[0].size - 1;
 				int dest = B[B.length-1].start + B[B.length-1].size - 1;
 				for (int b = B.length-1; b > 0 && curr >= 0;) {	// Start from end to avoid overwriting light records
-					if (dest == p[b] + B[b].size - 1) {
-						dest = p[b] - 1;
+					while (dest == p[b] + B[b].size - 1 && b > 0) {
+						dest -= B[b].size;
 						b--;
 					}
 					A[dest] = A[curr];
