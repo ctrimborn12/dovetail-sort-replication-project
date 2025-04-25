@@ -191,21 +191,23 @@ public class DTSort {
 			}
 			
 			// Move light records into position (pseudocode line 12)
-			int t = 0;
-			int a = B[0].start;
-			for (int b = 1; b < p.length;) {
-				if (a == p[b]) { // Skip sections where heavy buckets are
-					a = p[b] + B[b].size;
-					b++;
+			if (T.length > 0) {
+				int t = 0;
+				int a = B[0].start;
+				for (int b = 1; b < p.length;) {
+					if (a == p[b]) { // Skip sections where heavy buckets are
+						a = p[b] + B[b].size;
+						b++;
+					}
+					A[a] = T[t];
+					t++;
+					a++;
 				}
-				A[a] = T[t];
-				t++;
-				a++;
-			}
-			while (a < A.length && t < T.length) { // Section after the last heavy bucket
-				A[a] = T[t];
-				t++;
-				a++;
+				while (a < A.length) { // Section after the last heavy bucket
+					A[a] = T[t];
+					t++;
+					a++;
+				}
 			}
 		} else { // More light keys than heavy (pseudocode line 13)
 			// Copy heavy keys out and merge
@@ -213,16 +215,18 @@ public class DTSort {
 			for (int i = 1; i < B.length; i++) T[i] = Arrays.copyOfRange(A, B[i].start, B[i].start + B[i].size); 
 			
 			// Move light records into position
-			int curr = B[0].start + B[0].size - 1;
-			int dest = B[B.length-1].start + B[B.length-1].size - 1;
-			for (int b = B.length-1; b > 0 && curr >= 0;) {	// Start from end to avoid overwriting light records
-				if (dest == p[b] + B[b].size - 1) {
-					dest = p[b] - 1;
-					b--;
+			if (B[0].size > 0) {
+				int curr = B[0].start + B[0].size - 1;
+				int dest = B[B.length-1].start + B[B.length-1].size - 1;
+				for (int b = B.length-1; b > 0 && curr >= 0;) {	// Start from end to avoid overwriting light records
+					if (dest == p[b] + B[b].size - 1) {
+						dest = p[b] - 1;
+						b--;
+					}
+					A[dest] = A[curr];
+					dest--;
+					curr--;
 				}
-				A[dest] = A[curr];
-				dest--;
-				curr--;
 			}
 			
 			// Move heavy records into position
