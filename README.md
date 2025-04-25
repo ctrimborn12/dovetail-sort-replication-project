@@ -91,10 +91,18 @@ These can be from other open source projects, as long as you credit them -->
 	
 ### Milestone #5 (2025/4/13)
 
-- Initial DTSort and DTMerge implementations complete
+ - Initial DTSort and DTMerge implementations complete
 	- Needs testing
 	
  - Added more JUnit tests for TestParallel.java for all four ways to handle the threads
 	- Thought of more cases for an empty list of tasks, an exception thrown within one task will not cause a problem within the other threads, and make sure the forEach will call the appropriate emuneration for the next mode.
 
 - Added more efficiency tests for nearly sorted array and reverse order array	
+
+### Milestone #6 (2025/4/27)
+
+ - DTSort and DTMerge bug fixes
+ - Updated counting sort implementation to be "stable"
+	- Not really helpful in this case, but potentially useful if updated for int keys attached to something else
+	
+	
