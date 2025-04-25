@@ -91,13 +91,12 @@ public class DTSort {
 		}
 		
 		// Sort buckets (counting sort) (pseudocode line 15, integer_sort.h line 313)
-		HashMap<Integer, Integer> hevy = new HashMap<Integer, Integer>();
+		HashMap<Integer, ArrayList<Integer>> hevy = new HashMap<Integer, ArrayList<Integer>>();
 		HashMap<Integer, ArrayList<Integer>> lite = new HashMap<Integer, ArrayList<Integer>>();
-		for (int i = 0; i <= (((int)Math.pow(2, DIGIT_SIZE)) - 1); i++) { // 0 to 2^γ-1
-			lite.put(i, new ArrayList<Integer>());
-		}
+		for (int i : H.keySet()) hevy.put(i, new ArrayList<Integer>());
+		for (int i = 0; i <= (((int)Math.pow(2, DIGIT_SIZE)) - 1); i++) lite.put(i, new ArrayList<Integer>()); // 0 to 2^γ-1
 		for (int i = 0; i < A.length; i++) {
-			if (H.containsKey(A[i])) hevy.put(A[i], hevy.getOrDefault(A[i], 0) + 1); // heavy key
+			if (hevy.containsKey(A[i])) hevy.get(A[i]).add(A[i]); // heavy key
 			else lite.get(msd(A[i], d)).add(A[i]); // light key
 		}
 		int k = 0;
@@ -111,9 +110,9 @@ public class DTSort {
 				}
 			} else { // heavy key
 				buckets[i].start = k;
-				buckets[i].size = hevy.get(buckets[i].key);
-				for (int j = hevy.get(buckets[i].key); j > 0; j--) {
-					A[k] = buckets[i].key;
+				buckets[i].size = hevy.get(buckets[i].key).size();
+				for (int j : hevy.get(buckets[i].key)) {
+					A[k] = j;
 					k++;
 				}
 			}
