@@ -1,4 +1,8 @@
 import junit.framework.TestCase;
+import java.util.Arrays;
+import java.util.Random;
+import edu.uwm.cs351.dovetailsort.DTSort;
+
 
 public class TestDTSort extends TestCase {
 
