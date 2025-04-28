@@ -220,5 +220,98 @@ public class TestParallel extends TestCase {
 			ParallelWork.Interleaving.SEQUENTIAL, ParallelWork.nextInter);
 	}
 	
+	//Test to compare the four modes on handling threads to 
 	
+	public void testForEachPerformance() { 
+	    ParallelWork.rotate = false;
+	    final int NUM_TASKS = 8; 
+	    final long TASK_DURATION = 100; 
+
+	    Runnable[] parallelTasks = new Runnable[NUM_TASKS];
+	    Runnable[] sequentialTasks = new Runnable[NUM_TASKS];
+	    Runnable[] reverseTasks = new Runnable[NUM_TASKS];
+	    Runnable[] compoundTasks = new Runnable[NUM_TASKS];
+	    
+	    for (int i = 0; i < NUM_TASKS; i++) {
+	        parallelTasks[i] = new Runnable() {
+	            public void run() {
+	                try { 
+	                    Thread.sleep(TASK_DURATION); 
+	                } catch (InterruptedException e) { 
+	                    Thread.currentThread().interrupt(); 
+	                }
+	            }
+	        };
+	        
+	        sequentialTasks[i] = new Runnable() {
+	            public void run() {
+	                try { 
+	                    Thread.sleep(TASK_DURATION); 
+	                } catch (InterruptedException e) { 
+	                    Thread.currentThread().interrupt(); 
+	                }
+	            }
+	        };
+	        
+	        reverseTasks[i] = new Runnable() {
+	            public void run() {
+	                try { 
+	                    Thread.sleep(TASK_DURATION); 
+	                } catch (InterruptedException e) { 
+	                    Thread.currentThread().interrupt(); 
+	                }
+	            }
+	        };
+	        
+	        compoundTasks[i] = new Runnable() {
+	            public void run() {
+	                try { 
+	                    Thread.sleep(TASK_DURATION); 
+	                } catch (InterruptedException e) { 
+	                    Thread.currentThread().interrupt(); 
+	                }
+	            }
+	        };
+	    }
+
+	    ParallelWork.nextInter = ParallelWork.Interleaving.PARALLEL;
+	    long startParallel = System.currentTimeMillis();
+	    ParallelWork.forEach(parallelTasks);
+	    long timeParallel = System.currentTimeMillis() - startParallel;
+
+	    ParallelWork.nextInter = ParallelWork.Interleaving.SEQUENTIAL;
+	    long startSequential = System.currentTimeMillis();
+	    ParallelWork.forEach(sequentialTasks);
+	    long timeSequential = System.currentTimeMillis() - startSequential;
+
+	    ParallelWork.nextInter = ParallelWork.Interleaving.REVERSE;
+	    long startReverse = System.currentTimeMillis();
+	    ParallelWork.forEach(reverseTasks);
+	    long timeReverse = System.currentTimeMillis() - startReverse;
+
+	    ParallelWork.nextInter = ParallelWork.Interleaving.COMPOUND;
+	    ParallelWork.CompoundThreads = 4;
+	    long startCompound = System.currentTimeMillis();
+	    ParallelWork.forEach(compoundTasks);
+	    long timeCompound = System.currentTimeMillis() - startCompound;
+
+
+	    assertTrue("Parallel execution faster than sequential execution", 
+	               timeParallel < (timeSequential / 2));
+
+	    assertTrue("Parallel execution time is close to single task duration", 
+	               timeParallel < (TASK_DURATION * 2));
+
+	    assertTrue("Sequential time is near the sum of all task durations", 
+	               timeSequential > (TASK_DURATION * NUM_TASKS * 0.9));
+
+	    assertTrue("Reverse time is near the sum of all task durations", 
+	               timeReverse > (TASK_DURATION * NUM_TASKS * 0.9));
+
+	    assertTrue("Compound execution should be faster than sequential execution",
+	               timeCompound < timeSequential);
+	    
+	    assertTrue("Compound execution time within a certain range",
+	               timeCompound > (timeParallel) && timeCompound < (timeSequential));
+	}
 }
