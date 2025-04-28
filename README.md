@@ -104,5 +104,5 @@ These can be from other open source projects, as long as you credit them -->
  - DTSort and DTMerge bug fixes
  - Updated counting sort implementation to be "stable"
 	- Not really helpful in this case, but potentially useful if updated for int keys attached to something else
-	
+- Added efficiency test for reverse order with duplicates and fixed test03
 	
