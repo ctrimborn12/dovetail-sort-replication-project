@@ -17,6 +17,7 @@ public class TestEfficiency extends TestCase {
     private static final int MAX_LENGTH = 1 << 20; // Over 1 million elements
     private static final int KEY_RANGE = 1 << 16;  // Limited key range to introduce duplicates
     
+    
     public void test01() {
         int[] array = new int[MAX_LENGTH];
         // Generate an array with duplicate keys
@@ -49,8 +50,7 @@ public class TestEfficiency extends TestCase {
 		// Test array that is nearly sorted with lots of duplicates
 		int[] array = new int[MAX_LENGTH];
 		for (int i = 0; i < MAX_LENGTH; i++) {
-			int key = r.nextInt(KEY_RANGE / 20);
-			array[i] = key;
+			array[i] = i % KEY_RANGE / 20;
 		}
 		
 		int numSwaps = MAX_LENGTH / 100;
@@ -69,11 +69,24 @@ public class TestEfficiency extends TestCase {
 	
 	public void test04() {
 		// Test an array thats in reverse order
-	    int[] array = new int[MAX_LENGTH];
+		int[] array = new int[MAX_LENGTH];
 	    for (int i = 0; i < MAX_LENGTH; i++) {
 	        array[i] = MAX_LENGTH - i;
 	    }
 	    int[] sortedArray = DTSort.sort(array);
 	}
+	
+
+	public void test05() {
+		// Test an array that is in reverse order with duplicates
+		int[] array = new int[MAX_LENGTH];
+		for (int i = 0; i < MAX_LENGTH; i++) {
+			
+        array[i] = (MAX_LENGTH - i) % KEY_RANGE;
+		}
+
+		int[] sortedArray = DTSort.sort(array);
+	}
 }
-   
+
+
