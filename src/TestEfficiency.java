@@ -41,6 +41,10 @@ public class TestEfficiency extends TestCase {
         
         System.out.println("Arrays library sort time: " + time + "ms" +  "   " + "DoveTail sort time: " + timeDT + "ms");
         
+        for (int i = 0; i < array.length - 1; i++) {
+           	assertTrue("DT sorted array is not sorted", array[i] <= array[i + 1]);
+           	assertTrue("Java library sorted array is not sorted", copy[i] <= copy[i + 1]);
+        }     
     }
     
     
@@ -66,6 +70,11 @@ public class TestEfficiency extends TestCase {
         long timeDT = endDT - startDT;
         
         System.out.println("Arrays library sort time: " + time + "ms" +  "   " + "DoveTail sort time: " + timeDT + "ms");
+        
+        for (int i = 0; i < array.length - 1; i++) {
+           	assertTrue("DT sorted array is not sorted", array[i] <= array[i + 1]);
+           	assertTrue("Java library sorted array is not sorted", copy[i] <= copy[i + 1]);
+        } 
     }
 
     
@@ -73,7 +82,7 @@ public class TestEfficiency extends TestCase {
 		// Test array that is nearly sorted with lots of duplicates
 		int[] array = new int[MAX_LENGTH];
 		for (int i = 0; i < MAX_LENGTH; i++) {
-			array[i] = i % KEY_RANGE / 20;
+			array[i] = i % (KEY_RANGE / 20);
 		}
 		int numSwaps = MAX_LENGTH / 100;
 		
@@ -98,6 +107,12 @@ public class TestEfficiency extends TestCase {
         long timeDT = endDT - startDT;
         
         System.out.println("Arrays library sort time: " + time + "ms" +  "   " + "DoveTail sort time: " + timeDT + "ms");
+        
+        for (int i = 0; i < array.length - 1; i++) {
+           	assertTrue("DT sorted array is not sorted", array[i] <= array[i + 1]);
+           	assertTrue("Java library sorted array is not sorted", copy[i] <= copy[i + 1]);
+        } 
+        
       }
 	
 	
@@ -120,6 +135,11 @@ public class TestEfficiency extends TestCase {
         long timeDT = endDT - startDT;
         
         System.out.println("Arrays library sort time: " + time + "ms" +  "   " + "DoveTail sort time: " + timeDT + "ms");
+        
+        for (int i = 0; i < array.length - 1; i++) {
+           	assertTrue("DT sorted array is not sorted", array[i] <= array[i + 1]);
+           	assertTrue("Java library sorted array is not sorted", copy[i] <= copy[i + 1]);
+        } 
 	}
 	
 	
@@ -143,5 +163,10 @@ public class TestEfficiency extends TestCase {
         long timeDT = endDT - startDT;
         
         System.out.println("Arrays library sort time: " + time + "ms" +  "   " + "DoveTail sort time: " + timeDT + "ms");
+        
+        for (int i = 0; i < array.length - 1; i++) {
+           	assertTrue("DT sorted array is not sorted", array[i] <= array[i + 1]);
+           	assertTrue("Java library sorted array is not sorted", copy[i] <= copy[i + 1]);
+        } 
 	}
 }
