@@ -1,6 +1,7 @@
 import junit.framework.TestCase;
 import java.util.Random;
 import edu.uwm.cs351.dovetailsort.DTSort;
+import java.util.Arrays;
 
 
 
@@ -25,8 +26,21 @@ public class TestEfficiency extends TestCase {
     		int key = r.nextInt(KEY_RANGE); // Randomly generated keys within a smaller range than length of array
     		array[i] = key;
     	}
-
+    	
+    	int[] copy = array.clone();
+    	long start = System.currentTimeMillis();
+    	Arrays.sort(copy);
+    	long end = System.currentTimeMillis();
+    	
+    	long startDT = System.currentTimeMillis();
         int[] sortedArray = DTSort.sort(array);
+        long endDT = System.currentTimeMillis();
+        
+        long time = end - start;
+        long timeDT = endDT - startDT;
+        
+        System.out.println("Arrays library sort time: " + time + "ms" +  "   " + "DoveTail sort time: " + timeDT + "ms");
+        
     }
     
     
@@ -38,7 +52,20 @@ public class TestEfficiency extends TestCase {
     		array[i] = key;
     	}
     	
-    	int[] sortedArray = DTSort.sort(array);
+    	
+    	int[] copy = array.clone();
+    	long start = System.currentTimeMillis();
+    	Arrays.sort(copy);
+    	long end = System.currentTimeMillis();
+    	
+    	long startDT = System.currentTimeMillis();
+        int[] sortedArray = DTSort.sort(array);
+        long endDT = System.currentTimeMillis();
+        
+        long time = end - start;
+        long timeDT = endDT - startDT;
+        
+        System.out.println("Arrays library sort time: " + time + "ms" +  "   " + "DoveTail sort time: " + timeDT + "ms");
     }
 
     
@@ -58,8 +85,20 @@ public class TestEfficiency extends TestCase {
 			array[nextSwap] = temp;
 		}
 		
-		int[] sortedArray = DTSort.sort(array);
-	}
+		int[] copy = array.clone();
+    	long start = System.currentTimeMillis();
+    	Arrays.sort(copy);
+    	long end = System.currentTimeMillis();
+    	
+    	long startDT = System.currentTimeMillis();
+        int[] sortedArray = DTSort.sort(array);
+        long endDT = System.currentTimeMillis();
+        
+        long time = end - start;
+        long timeDT = endDT - startDT;
+        
+        System.out.println("Arrays library sort time: " + time + "ms" +  "   " + "DoveTail sort time: " + timeDT + "ms");
+      }
 	
 	
 	public void test04() {
@@ -68,7 +107,19 @@ public class TestEfficiency extends TestCase {
 		for (int i = 0; i < MAX_LENGTH; i++) {
 			array[i] = MAX_LENGTH - i;
 		}
-		int[] sortedArray = DTSort.sort(array);
+		int[] copy = array.clone();
+    	long start = System.currentTimeMillis();
+    	Arrays.sort(copy);
+    	long end = System.currentTimeMillis();
+    	
+    	long startDT = System.currentTimeMillis();
+    	int[] sortedArray = DTSort.sort(array);
+        long endDT = System.currentTimeMillis();
+        
+        long time = end - start;
+        long timeDT = endDT - startDT;
+        
+        System.out.println("Arrays library sort time: " + time + "ms" +  "   " + "DoveTail sort time: " + timeDT + "ms");
 	}
 	
 	
@@ -78,6 +129,19 @@ public class TestEfficiency extends TestCase {
 		for (int i = 0; i < MAX_LENGTH; i++) {
 			array[i] = (MAX_LENGTH - i) % KEY_RANGE;
 		}
-		int[] sortedArray = DTSort.sort(array);
+		
+		int[] copy = array.clone();
+    	long start = System.currentTimeMillis();
+    	Arrays.sort(copy);
+    	long end = System.currentTimeMillis();
+    	
+    	long startDT = System.currentTimeMillis();
+        int[] sortedArray = DTSort.sort(array);
+        long endDT = System.currentTimeMillis();
+        
+        long time = end - start;
+        long timeDT = endDT - startDT;
+        
+        System.out.println("Arrays library sort time: " + time + "ms" +  "   " + "DoveTail sort time: " + timeDT + "ms");
 	}
 }
